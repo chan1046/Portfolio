@@ -90,6 +90,7 @@
     { id: "fpga", area: "디지털 설계", cover: "fpga-util.png", description: "MNIST 이미지 10개를 9,000클럭 안에 처리하도록 가속기의 연산 구조와 자원 배치를 개선했습니다.", role: "고정소수점 행렬 곱셈기 구현 및 코드 검토", result: "최종 LUT 사용률 42.27%, 이미지 10개 8,210클럭", proof: "fpga-util.png", proofLabel: "Vivado 자원 사용률 리포트" },
     { id: "cooling", area: "설비 데이터", cover: "cooling-real-overview.png", description: "냉각 설비 20대의 센서 데이터 약 8,219만 행을 처리해 점검 우선순위를 보여주는 대시보드를 구현했습니다.", role: "센서 전처리, 모델 연동 및 Dash 화면 구현", result: "24시간 내 고장 여부 분류, 오프라인 재현율 약 78%", proof: "cooling-real-priority.png", proofLabel: "설비 점검 우선순위 화면" },
     { id: "voicefishing", area: "피싱 대응 훈련", cover: "voicefishing-dashboard.png", role: "4인 팀, 체험 웹앱 개발 및 Supabase 연동" },
+    { id: "myeongsasu", area: "신입 온보딩", role: "사례 내레이션과 단서 수집 기능 구현" },
     { id: "tcad", area: "반도체 소자", cover: "tcad-idvg.png", role: "팀장, 소자 설계 및 도핑 조건 조정" },
     { id: "solar", area: "태양광 설비", cover: "solar-app-dashboard.png", role: "품질 검증, 시험 자료 작성 및 발표" },
     { id: "lamp", area: "AI 시제품", cover: "lamp-booth.jpg", photo: true, role: "팀장, 음성 분석과 LED·앱 연동" },
@@ -132,6 +133,18 @@
       problem: ["음성 입력이 간헐적으로 누락", "20~30초"],
       fix: ["고감도 마이크로 교체", "코드와 음성 인식 처리 흐름을 단순화"],
       result: ["피드백 지연을 20초 이내", "약 35명", "학생 창업 마라톤에서 우수상"]
+    },
+    voicefishing: {
+      do: ["Next.js 체험 웹앱 개발과 Supabase 연동", "가입·로그인과 이용 기록 저장"],
+      problem: ["공식 앱이나 대표번호로 진위를 확인하는 과정"],
+      fix: ["실제 계정의 기록을 Supabase에 저장", "가상 데이터로 브라우저에서 실행"],
+      result: ["로그인 없이 모의 연락과 대응 해설", "배포 환경에서 실제 계정의 가입과 로그인"]
+    },
+    myeongsasu: {
+      do: ["사례 내레이션과 단서 수집 기능"],
+      problem: ["무엇부터 확인해야 하는지"],
+      fix: ["업무 흐름도와 단계별 설명", "사례 내레이션을 듣고 단서를 모으는 학습 기능"],
+      result: ["필요한 단서를 모아보는 시나리오"]
     },
     solar: {
       do: ["품질 검증(QA), 시험 데이터와 테스트 작성"],
@@ -197,14 +210,14 @@
 
   function projectItem(p, item, featured) {
     var cover = p.gallery.find(function (image) { return image.src === item.cover; });
+    var media = cover ? '<div class="portfolio-project-media' + (item.photo ? ' is-photo' : '') +
+      '"><img src="assets/img/' + esc(cover.src) + '" alt="' + esc(cover.alt) +
+      '" width="480" height="300" loading="lazy" decoding="async"></div>' : "";
     var titleId = "project-title-" + p.id;
     var result = item.result || p.result;
     return '<article class="portfolio-project' + (featured ? ' is-featured' : '') +
       '" id="project-' + p.id + '" aria-labelledby="' + titleId + '">' +
-      '<div class="portfolio-project-preview">' +
-      '<div class="portfolio-project-media' + (item.photo ? ' is-photo' : '') +
-      '"><img src="assets/img/' + esc(cover.src) + '" alt="' + esc(cover.alt) +
-      '" width="480" height="300" loading="lazy" decoding="async"></div>' +
+      '<div class="portfolio-project-preview' + (cover ? '' : ' is-text-only') + '">' + media +
       '<div class="portfolio-project-copy">' +
       '<p class="portfolio-project-meta"><span>' + esc(item.area) + '</span> <span>' + esc(p.date) + '</span></p>' +
       '<' + (featured ? 'h3' : 'h4') + ' id="' + titleId + '">' + esc(p.title) + '</' + (featured ? 'h3' : 'h4') + '>' +
@@ -355,19 +368,21 @@
   }
 
   function projectEvidence(p, featured) {
-    var gallery = '<div class="gal' + (p.galClass ? " " + p.galClass : "") + '">' + p.gallery.filter(function (g) {
+    var images = p.gallery.filter(function (g) {
       return g !== featured && g.src !== "cooling-metrics.svg";
-    }).map(function (g) {
-      return '<figure' + (g.cls ? ' class="' + g.cls + '"' : '') + '>' + galleryButton(g) +
-        '<figcaption>' + esc(g.cap) + '</figcaption></figure>';
-    }).join("") + '</div>';
+    });
+    var gallery = images.length ? '<h4>' + esc(p.galleryTitle) + '</h4><div class="gal' +
+      (p.galClass ? " " + p.galClass : "") + '">' + images.map(function (g) {
+        return '<figure' + (g.cls ? ' class="' + g.cls + '"' : '') + '>' + galleryButton(g) +
+          '<figcaption>' + esc(g.cap) + '</figcaption></figure>';
+      }).join("") + '</div>' : "";
     var qa = '<div class="qa"><h4>예상 질문</h4>' + p.qa.map(function (item) {
       return '<details><summary>' + esc(item.q) + '</summary><p>' + esc(item.a) + '</p></details>';
     }).join("") + '</div>';
     var limits = p.extra ? '<div class="project-limits"><h4>검증의 한계</h4><ul>' + p.extra.limits.limits.map(function (item) {
       return '<li>' + esc(item) + '</li>';
     }).join("") + '</ul></div>' : "";
-    return '<div class="project-evidence-body"><h4>' + esc(p.galleryTitle) + '</h4>' + gallery +
+    return '<div class="project-evidence-body">' + gallery +
       (p.galleryNote ? '<p class="gnote">' + esc(p.galleryNote) + '</p>' : "") + projectTechnicalNotes(p) + limits + qa +
       '<div class="btns"><button class="btn dark-line" type="button" data-present="' + p.id + '">발표 모드</button></div></div>';
   }
