@@ -11,7 +11,8 @@ window.PORTFOLIO_DEPLOYMENTS = [
     note: "공개 체험은 가상 데이터를 사용합니다.",
     views: [
       { label: "공개 서비스", frame: "https://voicefishing.vercel.app/demo", title: "안물어 피싱 대응 훈련 공개 소개 화면" },
-      { label: "체험 대시보드", image: "voicefishing-dashboard.png", title: "가상 훈련 결과와 최근 연습 기록이 표시된 초기 체험 대시보드" }
+      { label: "체험 대시보드", image: "voicefishing-radar.png", title: "안물어 가상 이용자의 레이더와 주의할 사례 목록" },
+      { label: "수법 모음집", image: "voicefishing-library.png", title: "안물어 수법 모음집의 분류 필터와 사례 카드" }
     ]
   },
   {

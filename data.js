@@ -257,8 +257,10 @@ window.SITE = {
         { q: "공개 체험에서는 무엇을 볼 수 있나요?", a: "가상 연락을 받고 어떤 경로로 진위를 확인할지 선택한 뒤, 해설과 자신의 연습 기록을 확인할 수 있습니다." }
       ],
       galleryTitle: "피싱 대응 훈련 화면",
+      galClass: "two",
       gallery: [
-        { cls: "nat", src: "voicefishing-dashboard.png", cap: "초기 체험 대시보드. 가상 계정으로 연습 결과와 최근 기록을 확인하는 화면입니다.", alt: "VoiceFishing 초기 체험 대시보드의 가상 훈련 결과와 최근 연습 기록" }
+        { cls: "nat", src: "voicefishing-radar.png", cap: "나의 바다. 가상 이용자의 채용·배송·청약 상황에 맞는 주의 사례를 레이더와 목록에서 확인합니다.", alt: "안물어 이용자 체험 대시보드의 레이더와 주의할 사례 목록" },
+        { cls: "nat", src: "voicefishing-library.png", cap: "수법 모음집. 연락 유형과 주제로 사례를 찾아봅니다.", alt: "안물어 수법 모음집의 분류 필터와 채용·배송·청약 사례 카드" }
       ],
       link: { href: "https://voicefishing.vercel.app/demo", label: "로그인 없이 체험하기" }
     },
@@ -281,7 +283,13 @@ window.SITE = {
       qa: [
         { q: "팀 작업과 본인이 맡은 부분은 무엇인가요?", a: "팀은 고객지원 사례 데이터를 가공하고 인수인계 흐름을 구성했습니다. 저는 시나리오 학습에 쓰이는 사례 내레이션과 단서 수집 기능을 구현했습니다." }
       ],
-      gallery: []
+      galleryTitle: "명사수 시연 화면",
+      galClass: "two",
+      gallery: [
+        { cls: "nat", src: "myeongsasu-flow-preview.png", cap: "업무 흐름도. 원본 앱에서 시연 데이터를 불러와 보증 클레임 접수, 품질 이관, 예외 승인 등 부서별 업무 단계를 확인했습니다.", alt: "명사수 업무 흐름도에서 보증 접수부터 품질팀과 영업팀으로 분기하는 부서별 인계 단계" },
+        { cls: "nat", src: "myeongsasu-home.png", cap: "서비스 소개. 사수의 자료 등록부터 AI의 흐름도 정리, 부사수의 업무 학습까지 세 단계를 보여줍니다.", alt: "명사수 첫 화면의 사수, AI, 부사수 단계와 역할 선택 버튼" }
+      ],
+      link: { href: "assets/img/myeongsasu-flow-full.png", label: "전체 구조도 원본 열기" }
     }
   ],
 
